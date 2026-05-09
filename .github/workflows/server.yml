@@ -1,0 +1,22 @@
+name: Minecraft Bedrock Server
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar servidor
+        run: |
+          sudo apt update
+          sudo apt install unzip -y
+          wget https://minecraft.azureedge.net/bin-linux/bedrock-server-1.20.51.01.zip
+          unzip bedrock-server-*.zip -d bedrock
+
+      - name: Rodar servidor
+        run: |
+          cd bedrock
+          chmod +x bedrock_server
+          ./bedrock_server
